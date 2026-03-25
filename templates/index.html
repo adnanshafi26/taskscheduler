@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyGrid — Schedule Planner</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <h1>Study<span>Grid</span></h1>
+    <p>Weekly Schedule Planner</p>
+  </div>
+
+  <div class="header-stats">
+    <div class="stat">
+      <div class="stat-num" id="stat-sessions">0</div>
+      <div class="stat-label">Sessions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-done">0</div>
+      <div class="stat-label">Completed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="stat-hours">0h</div>
+      <div class="stat-label">Planned</div>
+    </div>
+    <div class="stat">
+  <div class="stat-num" id="streak">0🔥</div>
+  <div class="stat-label">Streak</div>
+</div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- LEFT -->
+  <div class="panel">
+    <div class="panel-header">
+      <span>Subjects</span>
+      <button class="btn-ghost" onclick="clearSubjects()">Clear all</button>
+    </div>
+  <div style="padding:10px;">
+  <button class="btn" onclick="generatePlan()">Generate Plan 🤖</button>
+</div>
+
+    <div class="subject-form">
+      <input type="text" id="subj-name" placeholder="Subject name"/>
+      <div class="form-row">
+        <input type="number" id="subj-hours" placeholder="Hours"/>
+        <select id="subj-priority">
+          <option value="High">High</option>
+          <option value="Med" selected>Med</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <div class="color-row">
+        <label>Color</label>
+        <div class="color-dots" id="color-dots"></div>
+      </div>
+
+      <button class="btn" onclick="addSubject()">+ Add Subject</button>
+    </div>
+
+    <ul id="subject-list">
+      <li class="empty-msg">No subjects yet.</li>
+    </ul>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="panel schedule-panel">
+    <div class="panel-header">
+      <span>Weekly Schedule</span>
+      <button class="btn-ghost" onclick="clearDay()">Clear day</button>
+    </div>
+
+    <div id="day-tabs"></div>
+    <div id="time-grid"></div>
+  </div>
+
+</div>
+
+<!-- External JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
